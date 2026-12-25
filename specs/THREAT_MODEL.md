@@ -17,4 +17,4 @@ Program updates require the [release verifier](../crates/youarel-release/src/tru
 Both signatures and the selected artifact's digest must verify.
 The release hold remains independent of update verification.
 
-The [retired threat model](https://github.com/P4suta/youarel/blob/d0fbc7afcb58bed077e9be67a956d9202e96df55/specs/THREAT_MODEL.md) describes the removed synchronization system.
+The [retired threat model](https://github.com/34dipity/youarel/blob/d0fbc7afcb58bed077e9be67a956d9202e96df55/specs/THREAT_MODEL.md) describes the removed synchronization system.
