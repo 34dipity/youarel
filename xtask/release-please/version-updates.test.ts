@@ -13,7 +13,7 @@ import { Version } from "release-please/build/src/version.js";
 const ROOT = resolve(import.meta.dirname, "../..");
 const TARGET_VERSION = Version.parse("0.7.4");
 
-test("the proposal client's repository globs keep matching with the patched minimatch dependency", async (): Promise<void> => {
+test("the repository globs of the proposal client keep matching with the patched minimatch dependency", async (): Promise<void> => {
 	const paths = [
 		"Cargo.lock",
 		"Cargo.toml",
@@ -23,7 +23,7 @@ test("the proposal client's repository globs keep matching with the patched mini
 		"app/notes.lock",
 	];
 	const client = await GitHub.create({
-		owner: "P4suta",
+		owner: "34dipity",
 		repo: "youarel",
 		defaultBranch: "main",
 		fetch: async (input: unknown): Promise<Response> => {
@@ -32,7 +32,7 @@ test("the proposal client's repository globs keep matching with the patched mini
 				throw new Error("Unexpected request input.");
 			const url = new URL(input);
 			assert.equal(url.origin, "https://api.github.com");
-			assert.equal(url.pathname, "/repos/P4suta/youarel/git/trees/main");
+			assert.equal(url.pathname, "/repos/34dipity/youarel/git/trees/main");
 			const tree = paths.map(
 				(path: string): Record<string, string> => ({
 					path,
