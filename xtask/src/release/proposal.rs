@@ -23,7 +23,7 @@ fn command(root: &Path, token_file: &Path) -> std::process::Command {
             CLI,
             "release-pr",
             "--repo-url",
-            "P4suta/youarel",
+            "34dipity/youarel",
             "--target-branch",
             "main",
             "--config-file",
@@ -39,7 +39,7 @@ fn command(root: &Path, token_file: &Path) -> std::process::Command {
 pub(super) fn propose(root: &Path) -> Result<()> {
     ensure!(
         super::variable("RELEASE_PROPOSALS_ENABLED")?.as_deref() == Some("true")
-            && super::variable("GITHUB_REPOSITORY")?.as_deref() == Some("P4suta/youarel")
+            && super::variable("GITHUB_REPOSITORY_ID")?.as_deref() == Some("1420478298")
             && super::variable("GITHUB_REF")?.as_deref() == Some("refs/heads/main")
             && super::variable("GITHUB_REF_PROTECTED")?.as_deref() == Some("true"),
         "proposals require the enabled protected main workflow"
@@ -163,6 +163,10 @@ mod tests {
         assert_eq!(
             args.get(1).copied(),
             Some(std::ffi::OsStr::new("release-pr"))
+        );
+        assert_eq!(
+            args.get(3).copied(),
+            Some(std::ffi::OsStr::new("34dipity/youarel"))
         );
         assert_eq!(args.last().copied(), Some(token.as_os_str()));
         assert!(!args.contains(&std::ffi::OsStr::new("github-release")));
