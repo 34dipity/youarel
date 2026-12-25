@@ -164,7 +164,7 @@ An already published version requires a new authorized version for a correction.
 
 ## Governing references
 
-[Release-please manifest configuration](https://github.com/googleapis/release-please/blob/v17.11.2/docs/manifest-releaser.md) defines proposal and extra-file behavior.
+[Release-please manifest configuration](https://github.com/googleapis/release-please/blob/v17.13.1/docs/manifest-releaser.md) defines proposal and extra-file behavior.
 [Tauri distribution](https://v2.tauri.app/distribute/) defines the production desktop build and bundle operations.
 [Apple's code-signing guidance](https://developer.apple.com/library/archive/technotes/tn2206/_index.html) explains nested code and distribution signatures.
 [GitHub artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) describe provenance verification.
