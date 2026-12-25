@@ -83,9 +83,9 @@ const PROGRAM: &str = "youarel";
 /// The files every archive carries beside the program.
 const DOCUMENTS: [&str; 3] = ["README.md", "LICENSE-MIT", "LICENSE-APACHE"];
 /// Who maintains the Debian package.
-const MAINTAINER: &str = "P4suta <noreply@github.com>";
+const MAINTAINER: &str = "34dipity <noreply@github.com>";
 /// The project's home.
-const HOMEPAGE: &str = "https://github.com/P4suta/youarel";
+const HOMEPAGE: &str = "https://github.com/34dipity/youarel";
 /// The machine-readable format of a Debian package's copyright file.
 const COPYRIGHT_FORMAT: &str = "https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/";
 /// What the Debian package says it is.
@@ -1266,6 +1266,12 @@ mod tests {
                 .get_args()
                 .any(|argument| argument == path.as_os_str())
         );
+    }
+
+    #[test]
+    fn a_debian_package_names_the_current_account_and_repository() {
+        assert_eq!(super::MAINTAINER, "34dipity <noreply@github.com>");
+        assert_eq!(super::HOMEPAGE, "https://github.com/34dipity/youarel");
     }
 
     #[test]

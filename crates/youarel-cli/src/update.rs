@@ -15,7 +15,7 @@ use youarel_release::trust::{
 use youarel_store::fs;
 
 /// Where the releases are published.
-pub const RELEASES: &str = "https://github.com/P4suta/youarel/releases";
+pub const RELEASES: &str = "https://github.com/34dipity/youarel/releases";
 /// The variable that names a directory holding a release instead, such as a mirror or a candidate build.
 pub const SOURCE_OVERRIDE: &str = "YOUAREL_RELEASES";
 /// The file name of a release's manifest.
