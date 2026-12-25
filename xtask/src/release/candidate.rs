@@ -8,7 +8,7 @@ use std::path::Path;
 use youarel_release::manifest::Digest;
 
 pub(super) const DIRECTORY: &str = "release-candidate";
-pub(super) const BUILDER: &str = "P4suta/youarel/.github/workflows/release.yml@refs/heads/main";
+pub(super) const BUILDER: &str = "34dipity/youarel/.github/workflows/release.yml@refs/heads/main";
 const RECORD: &str = "candidate.json";
 const PAYLOAD: &str = "payload.tar.gz";
 const SOURCE_LENGTH: usize = 40;
@@ -371,9 +371,9 @@ fn verify_build_provenance(
                 .arg(bundle)
                 .args([
                     "--repo",
-                    "P4suta/youarel",
+                    "34dipity/youarel",
                     "--signer-workflow",
-                    "P4suta/youarel/.github/workflows/release.yml",
+                    "34dipity/youarel/.github/workflows/release.yml",
                     "--source-digest",
                     source,
                     "--source-ref",
@@ -414,7 +414,7 @@ pub(super) fn inspect(root: &Path) -> Result<()> {
                     "download",
                     &original.run,
                     "--repo",
-                    "P4suta/youarel",
+                    "34dipity/youarel",
                     "--name",
                     &format!("candidate-{target}"),
                     "--dir",
@@ -552,7 +552,7 @@ pub(super) fn verify_run(root: &Path) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Candidate, allowed_entry, require_checked_tree, valid_source, validate};
+    use super::{BUILDER, Candidate, allowed_entry, require_checked_tree, valid_source, validate};
     use youarel_release::manifest::Digest;
 
     fn fixture() -> Candidate {
@@ -561,7 +561,7 @@ mod tests {
             version: "0.4.2".to_owned(),
             run: "1234".to_owned(),
             attempt: "1".to_owned(),
-            builder: "P4suta/youarel/.github/workflows/release.yml@refs/heads/main".to_owned(),
+            builder: "34dipity/youarel/.github/workflows/release.yml@refs/heads/main".to_owned(),
             target: "x86_64-pc-windows-msvc".to_owned(),
             payload_sha256: Digest::of(b"payload").hex(),
         }
@@ -584,6 +584,7 @@ mod tests {
     #[test]
     fn a_candidate_is_bound_to_source_version_run_target_and_bytes() {
         let expected = fixture();
+        assert_eq!(expected.builder, BUILDER);
         validate(&fixture(), &expected, b"payload").unwrap();
         for field in ["source", "version", "run", "target", "digest"] {
             let mut altered = fixture();

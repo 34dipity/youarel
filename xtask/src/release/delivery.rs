@@ -8,9 +8,9 @@ use youarel_release::manifest::{Digest, Name};
 use youarel_release::trust::{self, Signatures};
 
 pub(super) const PROVENANCE: &str = "artifact-provenance.jsonl";
-const REPOSITORY: &str = "P4suta/youarel";
-const REMOTE: &str = "https://github.com/P4suta/youarel.git";
-const WORKFLOW: &str = "P4suta/youarel/.github/workflows/release.yml";
+const REPOSITORY: &str = "34dipity/youarel";
+const REMOTE: &str = "https://github.com/34dipity/youarel.git";
+const WORKFLOW: &str = "34dipity/youarel/.github/workflows/release.yml";
 
 pub(super) fn plan(operation: &str) -> Result<()> {
     ensure!(
@@ -306,7 +306,7 @@ fn current_release(root: &Path, tag: &str) -> Result<Option<Release>> {
     let listing = tool::capture(
         Tool::Gh.command(root).args([
             "api",
-            "repos/P4suta/youarel/releases",
+            "repos/34dipity/youarel/releases",
             "--paginate",
             "--slurp",
         ]),
@@ -544,7 +544,7 @@ fn repository_policy(root: &Path) -> Result<()> {
     let immutable_reply = tool::capture(
         Tool::Gh
             .command(root)
-            .args(["api", "repos/P4suta/youarel/immutable-releases"]),
+            .args(["api", "repos/34dipity/youarel/immutable-releases"]),
         "verify immutable release protection",
     )?;
     let immutable: serde_json::Value = serde_json::from_str(&immutable_reply)?;
@@ -558,7 +558,7 @@ fn repository_policy(root: &Path) -> Result<()> {
     let ruleset_listing = tool::capture(
         Tool::Gh.command(root).args([
             "api",
-            "repos/P4suta/youarel/rulesets",
+            "repos/34dipity/youarel/rulesets",
             "--paginate",
             "--slurp",
         ]),
@@ -574,7 +574,7 @@ fn repository_policy(root: &Path) -> Result<()> {
             .get("id")
             .and_then(serde_json::Value::as_u64)
             .context("ruleset ID is malformed")?;
-        let path = format!("repos/P4suta/youarel/rulesets/{id}");
+        let path = format!("repos/34dipity/youarel/rulesets/{id}");
         let ruleset_detail = tool::capture(
             Tool::Gh.command(root).args(["api", &path]),
             "verify immutable version tags",
@@ -588,7 +588,9 @@ fn repository_policy(root: &Path) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Release, RemoteAsset, missing_assets, protected_version_tags};
+    use super::{
+        REMOTE, REPOSITORY, Release, RemoteAsset, WORKFLOW, missing_assets, protected_version_tags,
+    };
     use std::collections::BTreeMap;
 
     fn draft() -> Release {
@@ -601,6 +603,13 @@ mod tests {
                 digest: Some("sha256:abc".to_owned()),
             }],
         }
+    }
+
+    #[test]
+    fn publication_names_the_current_repository_and_its_release_workflow() {
+        assert_eq!(REPOSITORY, "34dipity/youarel");
+        assert_eq!(REMOTE, "https://github.com/34dipity/youarel.git");
+        assert_eq!(WORKFLOW, "34dipity/youarel/.github/workflows/release.yml");
     }
 
     #[test]
