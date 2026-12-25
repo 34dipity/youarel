@@ -18,4 +18,4 @@ Permanent deletion has no undo operation.
 The product has no synchronization, device management, import, export, layout selection, or theme configuration.
 
 The [local bookmark library decision](../docs/adr/the-product-is-a-local-bookmark-library.md) defines the product boundary.
-The [retired synchronization protocol](https://github.com/P4suta/youarel/blob/d0fbc7afcb58bed077e9be67a956d9202e96df55/specs/PROTOCOL.md) preserves the historical synchronization contract.
+The [retired synchronization protocol](https://github.com/34dipity/youarel/blob/d0fbc7afcb58bed077e9be67a956d9202e96df55/specs/PROTOCOL.md) preserves the historical synchronization contract.

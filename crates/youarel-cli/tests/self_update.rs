@@ -272,6 +272,7 @@ fn a_release_without_this_target_or_with_a_broken_mark_is_refused() {
 #[test]
 fn the_source_names_the_published_releases_or_a_directory() {
     let base = String::from(youarel_cli::update::RELEASES);
+    assert_eq!(base, "https://github.com/34dipity/youarel/releases");
     assert_eq!(Source::Web(base.clone()), Source::Web(base));
     assert!(youarel_cli::update::TARGET.contains('-'));
 }

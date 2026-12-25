@@ -15,7 +15,7 @@ concurrency:
 jobs:
   proposal:
     name: Prepare the release proposal
-    if: github.repository == 'P4suta/youarel' && github.ref == 'refs/heads/main' && github.ref_protected && vars.RELEASE_PROPOSALS_ENABLED == 'true'
+    if: github.repository_id == '1420478298' && github.ref == 'refs/heads/main' && github.ref_protected && vars.RELEASE_PROPOSALS_ENABLED == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: release-please

@@ -93,7 +93,7 @@ pub(super) fn verify(root: &Path, purpose: &str) -> Result<()> {
                 Tool::Gh.command(root).args([
                     "repo",
                     "view",
-                    "P4suta/youarel",
+                    "34dipity/youarel",
                     "--json",
                     "nameWithOwner",
                 ]),
@@ -104,7 +104,7 @@ pub(super) fn verify(root: &Path, purpose: &str) -> Result<()> {
                 value
                     .get("nameWithOwner")
                     .and_then(serde_json::Value::as_str)
-                    == Some("P4suta/youarel"),
+                    == Some("34dipity/youarel"),
                 "the proposal App reached another repository"
             );
         }

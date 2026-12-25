@@ -37,7 +37,7 @@ env:
 jobs:
   inspect:
     name: Inspect the original signed build
-    if: github.repository == 'P4suta/youarel' && github.ref == 'refs/heads/main'
+    if: github.repository_id == '1420478298' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:

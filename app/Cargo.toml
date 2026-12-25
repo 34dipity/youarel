@@ -9,7 +9,7 @@ publish = false
 license = "MIT OR Apache-2.0"
 authors = ["Yasunobu"]
 readme = "../README.md"
-repository = "https://github.com/P4suta/youarel"
+repository = "https://github.com/34dipity/youarel"
 keywords = ["bookmarks", "launcher", "gui"]
 categories = ["gui"]
 
