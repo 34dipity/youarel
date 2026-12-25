@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 publish = false
 authors = ["Yasunobu"]
 readme = "README.md"
-repository = "https://github.com/P4suta/youarel"
+repository = "https://github.com/34dipity/youarel"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
