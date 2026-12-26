@@ -3,7 +3,7 @@ use crate::tool::{self, Tool};
 use anyhow::{Result, ensure};
 use std::path::Path;
 
-const REPOSITORY: &str = "P4suta/youarel";
+const REPOSITORY: &str = "34dipity/youarel";
 pub(super) const MAX_ATTEMPTS: u32 = 100;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -148,7 +148,7 @@ pub(super) fn verify(root: &Path, run: &str, source: &str, purpose: Purpose) -> 
     let workflow = tool::capture(
         Tool::Gh.command(root).args([
             "api",
-            "repos/P4suta/youarel/actions/workflows/release.yml",
+            "repos/34dipity/youarel/actions/workflows/release.yml",
             "--jq",
             ".id",
         ]),
@@ -187,7 +187,7 @@ pub(super) fn valid_id(run: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Job, Purpose, Request, Summary, desktop, validate};
+    use super::{Job, Purpose, REPOSITORY, Request, Summary, desktop, validate};
 
     const fn request(source: &str) -> Request<'_> {
         Request {
@@ -220,6 +220,11 @@ mod tests {
             workflow_database_id: 17,
             jobs,
         }
+    }
+
+    #[test]
+    fn reuse_reads_the_runs_of_the_current_repository() {
+        assert_eq!(REPOSITORY, "34dipity/youarel");
     }
 
     #[test]

@@ -5,7 +5,7 @@ A local bookmark library for saving, organizing, finding, and opening web links.
 ## Installation
 
 ```sh
-git clone https://github.com/P4suta/youarel.git
+git clone https://github.com/34dipity/youarel.git
 cd youarel
 cargo install --locked --path crates/youarel-cli
 ```

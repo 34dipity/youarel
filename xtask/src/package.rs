@@ -328,8 +328,8 @@ mod tests {
             package: "youarel",
             version: "1.0.0",
             architecture: "amd64",
-            maintainer: "P4suta",
-            homepage: "https://github.com/P4suta/youarel",
+            maintainer: "34dipity",
+            homepage: "https://github.com/34dipity/youarel",
             summary: "web shortcuts",
             depends: "libc6",
         };

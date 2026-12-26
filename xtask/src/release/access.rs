@@ -27,7 +27,7 @@ fn sync_data(purpose: &str) -> Value {
 
 fn has_repository(value: &Value) -> bool {
     match value {
-        Value::String(text) => text == "youarel" || text == "P4suta/youarel",
+        Value::String(text) => text == "youarel" || text == "34dipity/youarel",
         Value::Array(entries) => entries.iter().any(has_repository),
         Value::Object(fields) => fields.values().any(has_repository),
         Value::Null | Value::Bool(_) | Value::Number(_) => false,
@@ -284,7 +284,7 @@ fn prepare_sync(api: &Api<'_>, integration: &str, existing: &[Value], purpose: &
         "the sync identifies another source config"
     );
     println!(
-        "Created sync {} from youarel/{purpose} to P4suta/youarel environment {}.",
+        "Created sync {} from youarel/{purpose} to 34dipity/youarel environment {}.",
         text(sync, "slug")?,
         environment(purpose)
     );
@@ -325,7 +325,7 @@ pub(super) fn run(root: &Path, operation: &str, scope: &str) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{PURPOSES, metadata_endpoint, quote, sync_data};
+    use super::{PURPOSES, has_repository, metadata_endpoint, quote, sync_data};
 
     #[test]
     fn access_administration_cannot_fetch_secret_values() {
@@ -358,6 +358,16 @@ mod tests {
                 )
             );
         }
+    }
+
+    #[test]
+    fn the_integration_reaches_the_repository_by_its_current_full_name() {
+        assert!(has_repository(
+            &serde_json::json!([{"name": "34dipity/youarel"}])
+        ));
+        assert!(!has_repository(
+            &serde_json::json!([{"name": "another/youarel"}])
+        ));
     }
 
     #[test]

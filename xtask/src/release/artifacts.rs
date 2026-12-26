@@ -60,7 +60,7 @@ fn run(root: &Path) -> Result<(String, u32)> {
 }
 
 fn listing(root: &Path, run: &str) -> Result<Vec<Artifact>> {
-    let path = format!("repos/P4suta/youarel/actions/runs/{run}/artifacts");
+    let path = format!("repos/34dipity/youarel/actions/runs/{run}/artifacts");
     let output = tool::capture(
         Tool::Gh
             .command(root)
@@ -105,7 +105,7 @@ fn download(root: &Path, run: &str, name: &str, directory: &Path) -> Result<()> 
                 "download",
                 run,
                 "--repo",
-                "P4suta/youarel",
+                "34dipity/youarel",
                 "--name",
                 name,
                 "--dir",
@@ -118,7 +118,7 @@ fn download(root: &Path, run: &str, name: &str, directory: &Path) -> Result<()> 
 fn started(root: &Path, run: &str, attempt: u32, operation: Operation<'_>) -> Result<bool> {
     for original in 1..attempt {
         let path = format!(
-            "repos/P4suta/youarel/actions/runs/{run}/attempts/{original}/jobs?per_page=100"
+            "repos/34dipity/youarel/actions/runs/{run}/attempts/{original}/jobs?per_page=100"
         );
         let output = tool::capture(
             Tool::Gh

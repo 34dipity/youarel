@@ -9,7 +9,7 @@ const MACOS_PROGRAMS: [&str; 2] = ["/usr/local/bin/youarel", "/usr/local/bin/you
 const LINUX_PROGRAMS: [&str; 2] = ["/usr/bin/youarel", "/usr/bin/youarel-launcher"];
 const HOSTED: &str = "github-hosted";
 const INSTALLATIONS: usize = 2;
-const RELEASE_WORKFLOW: &str = "P4suta/youarel/.github/workflows/release.yml@refs/heads/main";
+const RELEASE_WORKFLOW: &str = "34dipity/youarel/.github/workflows/release.yml@refs/heads/main";
 
 fn permitted(actions: Option<&str>, runner: Option<&str>, workflow: Option<&str>) -> bool {
     actions == Some("true") && runner == Some(HOSTED) && workflow == Some(RELEASE_WORKFLOW)
@@ -179,7 +179,7 @@ mod tests {
         assert!(permitted(
             Some("true"),
             Some(HOSTED),
-            Some(RELEASE_WORKFLOW)
+            Some("34dipity/youarel/.github/workflows/release.yml@refs/heads/main")
         ));
         assert!(!permitted(None, Some(HOSTED), Some(RELEASE_WORKFLOW)));
         assert!(!permitted(
