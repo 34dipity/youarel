@@ -35,7 +35,7 @@ pub fn open(link: &str) -> Result<()> {
 fn tls() -> ureq::tls::TlsConfig {
     ureq::tls::TlsConfig::builder()
         .root_certs(ureq::tls::RootCerts::PlatformVerifier)
-        .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::ring::default_provider()))
+        .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
         .build()
 }
 
@@ -121,4 +121,21 @@ pub fn fetch_bytes(url: &str, limit: u64) -> Result<Vec<u8>> {
         .call()
         .with_context(|| format!("cannot fetch {url}"))?;
     body(&mut response, url, limit)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::tls;
+    use rustls::NamedGroup;
+
+    #[test]
+    fn fetches_prefer_a_hybrid_post_quantum_key_exchange() {
+        let settings = tls();
+        let provider = settings
+            .unversioned_rustls_crypto_provider()
+            .as_ref()
+            .unwrap();
+        let preferred = provider.kx_groups.first().map(|group| group.name());
+        assert_eq!(preferred, Some(NamedGroup::X25519MLKEM768));
+    }
 }
