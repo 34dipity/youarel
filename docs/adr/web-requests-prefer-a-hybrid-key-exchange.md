@@ -23,10 +23,10 @@ Keeping `ring` leaves the build unchanged, but it blocks `rustls` updates and ex
 
 ## Consequences
 
-AWS-LC replaces `ring` in the command and the window launcher, and both grow.
+AWS-LC replaces `ring` in the command and the window launcher.
+On an Apple silicon Mac, the command grows from 4.8 MB to 6.3 MB.
 Builds still need a C compiler.
-A server without the hybrid group still gets a classical exchange.
-Reconsider Graviola when its authors drop that caution.
+Reconsider Graviola when its authors no longer urge caution.
 
 ## Confirmation
 
