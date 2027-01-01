@@ -9,7 +9,7 @@
 	},
 	"overrides": {
 		"@google-automations/git-file-utils": {
-			"minimatch": "11.0.23"
+			"minimatch": "11.0.30"
 		}
 	}
 }
