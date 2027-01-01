@@ -33,34 +33,25 @@ pub const APP: &str = "app";
 /// The window launcher's manifest and its build's directory, relative to the checkout.
 const APP_MANIFEST: &str = "app/Cargo.toml";
 const APP_TARGET: &str = "target";
-/// The advisories the window launcher's lockfile accepts, with their reasons.
-///
-/// Tauri's Linux webview and tray reach GTK 3 through `gtk` 0.18, and no release of Tauri reaches GTK 4 yet.
-/// Every crate of the lockfile, for every target, was searched for a use of the unsound iterator, and only `glib` itself names it.
-/// Reconsider both when Tauri leaves GTK 3.
+/// The advisories the window launcher's lockfile accepts, each with the package it concerns and the reason.
 ///
 /// The launcher's Linux build reaches `zbus` 5 through `tauri-plugin-single-instance`, whose newest 2.x release still requires it, and no build for macOS or Windows holds it.
 /// `zbus` 6 took in `zvariant`, `zbus_names`, and `zvariant_derive`, which left their own crates without maintenance, and their advisories name no flaw.
 /// Reconsider them when the plugin releases on a maintained `zbus`, or an advisory names a vulnerability.
-const APP_ACCEPTED_ADVISORIES: [(&str, &str); 5] = [
-    (
-        "RUSTSEC-2024-0370",
-        "proc-macro-error is unmaintained, and it runs only while glib-macros compiles",
-    ),
-    (
-        "RUSTSEC-2024-0429",
-        "glib 0.18's VariantStrIter is unsound, and no crate the launcher builds iterates one",
-    ),
+const APP_ACCEPTED_ADVISORIES: [(&str, &str, &str); 3] = [
     (
         "RUSTSEC-2026-0370",
+        "zvariant",
         "zvariant went into zbus 6, and only the Linux build reaches the unmaintained crate",
     ),
     (
         "RUSTSEC-2026-0371",
+        "zbus_names",
         "zbus_names went into zbus 6, and only the Linux build reaches the unmaintained crate",
     ),
     (
         "RUSTSEC-2026-0372",
+        "zvariant_derive",
         "zvariant_derive went into zbus 6, and only the Linux build reaches the unmaintained crate",
     ),
 ];
@@ -344,7 +335,8 @@ fn audit(root: &Path) -> Result<()> {
             )?;
             require_no_chrono(&tree)?;
             command.args(["--ignore", "RUSTSEC-2026-0543"]);
-            for (advisory, _reason) in APP_ACCEPTED_ADVISORIES {
+            require_accepted_packages(&tree)?;
+            for (advisory, _package, _reason) in APP_ACCEPTED_ADVISORIES {
                 command.args(["--ignore", advisory]);
             }
         }
@@ -355,12 +347,25 @@ fn audit(root: &Path) -> Result<()> {
 
 fn require_no_chrono(tree: &str) -> Result<()> {
     anyhow::ensure!(
-        !tree
-            .lines()
-            .any(|line| line.split_whitespace().next() == Some("chrono")),
+        !reaches(tree, "chrono"),
         "the launcher reaches chrono; review RUSTSEC-2026-0543 before accepting the dependency"
     );
     Ok(())
+}
+
+fn require_accepted_packages(tree: &str) -> Result<()> {
+    for (advisory, package, _reason) in APP_ACCEPTED_ADVISORIES {
+        anyhow::ensure!(
+            reaches(tree, package),
+            "the launcher no longer reaches {package}; remove the exception for {advisory}"
+        );
+    }
+    Ok(())
+}
+
+fn reaches(tree: &str, package: &str) -> bool {
+    tree.lines()
+        .any(|line| line.split_whitespace().next() == Some(package))
 }
 
 fn workflows(root: &Path) -> Result<()> {
@@ -563,6 +568,18 @@ mod tests {
             anyhow::bail!("the launcher accepted a reachable chrono dependency");
         };
         anyhow::ensure!(error.to_string().contains("RUSTSEC-2026-0543"));
+        Ok(())
+    }
+
+    #[test]
+    fn an_exception_without_its_package_is_refused() -> anyhow::Result<()> {
+        let held = "youarel-launcher v1.0.0\nzvariant v5.15.3\nzbus_names v4.3.5\nzvariant_derive v5.15.1 (proc-macro)";
+        super::require_accepted_packages(held)?;
+        let Err(error) = super::require_accepted_packages(&held.replace("zbus_names", "zbus"))
+        else {
+            anyhow::bail!("the audit accepted an exception without its package");
+        };
+        anyhow::ensure!(error.to_string().contains("RUSTSEC-2026-0371"));
         Ok(())
     }
 
