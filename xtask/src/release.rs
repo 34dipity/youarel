@@ -933,6 +933,17 @@ fn unhex(text: &str) -> Option<Vec<u8>> {
         .collect()
 }
 
+/// Creates the Ed25519 half of a release key, encrypted when `password` is given.
+fn minisign_key_pair(password: Option<String>) -> Result<minisign::KeyPair> {
+    let algorithm = minisign::KeyAlgorithm::Ed25519;
+    password
+        .map_or_else(
+            || minisign::KeyPair::generate_unencrypted_keypair(algorithm),
+            |password| minisign::KeyPair::generate_encrypted_keypair(algorithm, Some(password)),
+        )
+        .context("create a minisign key pair")
+}
+
 /// Creates both manifest keys in a fresh directory with private Doppler inputs and matching public trust anchors.
 fn keygen(directory: &Path) -> Result<()> {
     let directory = fs::create_private_directory(directory)?;
@@ -943,8 +954,7 @@ fn keygen(directory: &Path) -> Result<()> {
     getrandom::fill(&mut password_bytes)
         .map_err(|error| anyhow::anyhow!("draw a minisign password: {error}"))?;
     let password = crate::hex(&password_bytes);
-    let minisign = minisign::KeyPair::generate_encrypted_keypair(Some(password.clone()))
-        .context("create an encrypted minisign key")?;
+    let minisign = minisign_key_pair(Some(password.clone()))?;
     let inputs = serde_json::json!({
         "RELEASE_MINISIGN_KEY": minisign.sk.to_box(None)?.into_string(),
         "RELEASE_MINISIGN_PASSWORD": password,
@@ -988,8 +998,7 @@ fn candidate(root: &Path) -> Result<()> {
     build(root, &target)?;
     bundle(root, &target)?;
     write_manifest(root)?;
-    let minisign_pair = minisign::KeyPair::generate_unencrypted_keypair()
-        .context("make a rehearsal minisign key")?;
+    let minisign_pair = minisign_key_pair(None)?;
     let mut seed = [0_u8; 32];
     getrandom::fill(&mut seed).map_err(|error| anyhow::anyhow!("draw a rehearsal key: {error}"))?;
     let (ml_dsa_secret, ml_dsa_public) = trust::ml_dsa_key_pair(seed);
@@ -1137,6 +1146,14 @@ fn check_program(root: &Path, target: &str, dist: &Path) -> Result<()> {
 mod tests {
     use super::{DOCUMENTS, SIGNATURE_PATH, bundle_files, fs, package, windows_signature};
     use youarel_core::update_rules::Version;
+
+    #[test]
+    fn minisign_key_pairs_use_ed25519() {
+        for password in [None, Some("password".to_owned())] {
+            let pair = super::minisign_key_pair(password).unwrap();
+            assert_eq!(pair.pk.to_bytes().first_chunk(), Some(b"Ed"));
+        }
+    }
 
     #[cfg(unix)]
     #[test]

@@ -19,7 +19,8 @@ struct Signer {
 
 impl Signer {
     fn new(seed: u8) -> Result<Self> {
-        let pair = minisign::KeyPair::generate_unencrypted_keypair()?;
+        let pair =
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)?;
         let (ml_dsa_secret, ml_dsa_public) = ml_dsa_key_pair([seed; 32]);
         Ok(Self {
             minisign_public: pair.pk.to_base64(),
@@ -184,7 +185,8 @@ fn configured_release_keys_are_well_formed_and_refuse_unrelated_signatures() {
     let keys = youarel_release::trust::RELEASE_KEYS;
     assert!(!keys.is_empty());
     for key in keys {
-        minisign::PublicKey::from_base64(key.minisign).unwrap();
+        let classical = minisign::PublicKey::from_base64(key.minisign).unwrap();
+        assert_eq!(classical.algorithm(), minisign::KeyAlgorithm::Ed25519);
         assert_eq!(key.ml_dsa.len(), youarel_release::trust::ML_DSA_KEY_BYTES);
     }
     let stranger = Signer::new(1).unwrap();
