@@ -231,13 +231,16 @@ fn current_seconds() -> Result<u64> {
     Ok(raw::seconds()?)
 }
 
-pub(super) fn verify(username: &str, password: &str, credential: &str, seed: &str) -> Result<()> {
-    let tls = ureq::tls::TlsConfig::builder()
+fn tls() -> ureq::tls::TlsConfig {
+    ureq::tls::TlsConfig::builder()
         .root_certs(ureq::tls::RootCerts::PlatformVerifier)
-        .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::ring::default_provider()))
-        .build();
+        .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
+        .build()
+}
+
+pub(super) fn verify(username: &str, password: &str, credential: &str, seed: &str) -> Result<()> {
     let config = ureq::Agent::config_builder()
-        .tls_config(tls)
+        .tls_config(tls())
         .timeout_global(Some(REQUEST_TIMEOUT))
         .https_only(true)
         .max_redirects(CREDENTIAL_REDIRECTS)
@@ -280,8 +283,9 @@ pub(super) fn verify(username: &str, password: &str, credential: &str, seed: &st
 
 #[cfg(test)]
 mod tests {
-    use super::{Inputs, Problem, Stage, otp, parse_reply, verify_with};
+    use super::{Inputs, Problem, Stage, otp, parse_reply, tls, verify_with};
     use anyhow::{Result, bail};
+    use rustls::NamedGroup;
     use serde_json::json;
     use ureq::http::StatusCode;
 
@@ -296,6 +300,17 @@ mod tests {
             credential: "PRIVATE_CREDENTIAL",
             seed: REFERENCE_SEED,
         }
+    }
+
+    #[test]
+    fn the_sign_in_check_prefers_a_hybrid_post_quantum_key_exchange() {
+        let settings = tls();
+        let provider = settings
+            .unversioned_rustls_crypto_provider()
+            .as_ref()
+            .unwrap();
+        let preferred = provider.kx_groups.first().map(|group| group.name());
+        assert_eq!(preferred, Some(NamedGroup::X25519MLKEM768));
     }
 
     #[test]
