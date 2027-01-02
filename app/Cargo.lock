@@ -6498,7 +6498,7 @@ dependencies = [
 
 [[package]]
 name = "youarel-cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -6521,22 +6521,22 @@ dependencies = [
 
 [[package]]
 name = "youarel-core"
-version = "1.0.0"
+version = "1.0.1"
 
 [[package]]
 name = "youarel-html"
-version = "1.0.0"
+version = "1.0.1"
 
 [[package]]
 name = "youarel-icon"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "image",
 ]
 
 [[package]]
 name = "youarel-launcher"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -6559,7 +6559,7 @@ dependencies = [
 
 [[package]]
 name = "youarel-link"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "url",
  "youarel-core",
@@ -6567,7 +6567,7 @@ dependencies = [
 
 [[package]]
 name = "youarel-release"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "libcrux-ml-dsa",
  "minisign-verify",
@@ -6579,7 +6579,7 @@ dependencies = [
 
 [[package]]
 name = "youarel-store"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "getrandom 0.4.4",
  "redb",

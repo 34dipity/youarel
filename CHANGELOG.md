@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/34dipity/youarel/compare/v1.0.0...v1.0.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **web:** prefer hybrid post-quantum key exchange ([#97](https://github.com/34dipity/youarel/issues/97)) ([086259e](https://github.com/34dipity/youarel/commit/086259e93f854e11d3cee8e404697846b00558ff))
+
 ## 1.0.0 (2026-11-10)
 
 
